@@ -16,10 +16,18 @@ spec:
       labels:
         {{- include "sms-gateway.selectorLabels" (dict "root" . "component" "outbox") | nindent 8 }}
     spec:
+      {{- with .Values.podSecurityContext }}
+      securityContext:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
       containers:
         - name: outbox
           image: "{{ .Values.outbox.image.repository }}:{{ .Values.outbox.image.tag }}"
           imagePullPolicy: {{ .Values.outbox.image.pullPolicy }}
+          {{- with .Values.securityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
           {{- $envFrom := include "sms-gateway.commonEnvFrom" . | trim }}
           {{- $componentEnvFrom := include "sms-gateway.componentSecretEnvFrom" (dict "root" . "component" "outbox" "values" .Values.outbox) | trim }}
           {{- if or $envFrom $componentEnvFrom }}
