@@ -4,7 +4,7 @@ COPY . .
 RUN go mod download
 RUN go build -o app-runnable ./cmd/*.go
 
-FROM alpine:3.24
+FROM alpine:3.25
 RUN addgroup -g 10001 -S app && adduser -u 10001 -S -G app app
 WORKDIR /home/app
 COPY --from=build --chown=app:app /app/app-runnable ./app
