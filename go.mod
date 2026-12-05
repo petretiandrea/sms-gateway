@@ -13,7 +13,7 @@ require (
 	github.com/knadh/koanf/providers/env/v2 v2.0.2
 	github.com/knadh/koanf/v2 v2.4.1
 	github.com/oapi-codegen/runtime v1.8.0
-	github.com/petretiandrea/outbox-go/pkg/outbox v1.9.9
+	github.com/petretiandrea/outbox-go/pkg/outbox v1.9.10
 	github.com/pkg/errors v0.9.1
 	github.com/rabbitmq/amqp091-go v1.17.0
 	github.com/spf13/cobra v1.10.2
