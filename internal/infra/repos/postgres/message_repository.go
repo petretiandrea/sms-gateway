@@ -17,7 +17,14 @@ func NewMessageRepository(db DBTX) MessageRepository {
 	return MessageRepository{db: db}
 }
 
-func (r MessageRepository) Find(ctx context.Context, params domain.QueryParams) ([]domain.Sms, error) {
+// findQuery builds the SQL behind Find.
+//
+// The order is part of the contract. The Android client downloads this list and
+// works on the first few entries only, so an unordered result (physical row
+// order) put years of old failed messages in front and the messages that still
+// had to be sent were never reached. Newest first keeps the deliverable ones at
+// the head, and id makes the order total for rows created in the same instant.
+func findQuery(params domain.QueryParams) (string, []any) {
 	query := strings.Builder{}
 	query.WriteString(`
 SELECT id, from_phone, to_phone, content, is_sent,
@@ -39,8 +46,15 @@ FROM sms_messages`)
 		query.WriteString(" WHERE ")
 		query.WriteString(strings.Join(filters, " AND "))
 	}
+	query.WriteString(" ORDER BY created_at DESC, id DESC")
 
-	rows, err := r.db.Query(ctx, query.String(), args...)
+	return query.String(), args
+}
+
+func (r MessageRepository) Find(ctx context.Context, params domain.QueryParams) ([]domain.Sms, error) {
+	query, args := findQuery(params)
+
+	rows, err := r.db.Query(ctx, query, args...)
 	if err != nil {
 		return nil, err
 	}
