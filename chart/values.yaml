@@ -81,7 +81,7 @@ outbox:
   replicaCount: 1
   image:
     repository: petretiandrea/outbox-forwarder
-    tag: "1.10.13"
+    tag: "1.10.15"
     pullPolicy: IfNotPresent
   env: {}
   secrets: {}
