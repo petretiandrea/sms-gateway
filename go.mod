@@ -6,14 +6,14 @@ require (
 	firebase.google.com/go v3.13.0+incompatible
 	github.com/alexliesenfeld/health v0.8.1
 	github.com/gin-contrib/zap v1.1.12
-	github.com/gin-gonic/gin v1.12.0
+	github.com/gin-gonic/gin v1.13.0
 	github.com/golang-migrate/migrate/v4 v4.20.1
 	github.com/google/uuid v1.6.0
-	github.com/jackc/pgx/v5 v5.14.0
+	github.com/jackc/pgx/v5 v5.14.1
 	github.com/knadh/koanf/providers/env/v2 v2.0.2
 	github.com/knadh/koanf/v2 v2.4.1
 	github.com/oapi-codegen/runtime v1.8.0
-	github.com/petretiandrea/outbox-go/pkg/outbox v1.10.15
+	github.com/petretiandrea/outbox-go/pkg/outbox v1.10.17
 	github.com/pkg/errors v0.9.1
 	github.com/rabbitmq/amqp091-go v1.17.0
 	github.com/spf13/cobra v1.10.2
