@@ -113,6 +113,8 @@ github.com/gin-contrib/zap v1.1.11 h1:ux/Jlp+/crAaRttblGW/LuEQqU9v0m3xBxWeMvjbzO
 github.com/gin-contrib/zap v1.1.11/go.mod h1:AB0jRoTOkcNZRJdTYqRK7xEff67kHuRQ2wgJKlo013Q=
 github.com/gin-contrib/zap v1.1.12 h1:mVGhJy+v6c7Mixpek8nktueRJ+SUmn3QlSi36yMWH3Q=
 github.com/gin-contrib/zap v1.1.12/go.mod h1:r0xPluMCxqZJhreXDe2zEcLEgE8iWbTE0xL5kE7gryM=
+github.com/gin-contrib/zap v1.1.13 h1:H3EWhCm8ZEGgL1cOigWQBCzYYdzedZbAiSJg7f6Kxlc=
+github.com/gin-contrib/zap v1.1.13/go.mod h1:fmcbCQWv6Dl2I7jH9BKP/JGXRxygmY+IpNotqhOx0Kc=
 github.com/gin-gonic/gin v1.12.0 h1:b3YAbrZtnf8N//yjKeU2+MQsh2mY5htkZidOM7O0wG8=
 github.com/gin-gonic/gin v1.12.0/go.mod h1:VxccKfsSllpKshkBWgVgRniFFAzFb9csfngsqANjnLc=
 github.com/gin-gonic/gin v1.13.0 h1:a8uvyImj3VM1vHlkAuJB8f4/pr9CnhLzMrtb2+k3pM8=
@@ -274,6 +276,8 @@ github.com/petretiandrea/outbox-go/pkg/outbox v1.10.15 h1:X7v+ovyE04mauVq5TVf9rk
 github.com/petretiandrea/outbox-go/pkg/outbox v1.10.15/go.mod h1:Y0I8/ZR890XXGGFGgxFwYgixHYjHI4Pz/L5nAa9uUs4=
 github.com/petretiandrea/outbox-go/pkg/outbox v1.10.17 h1:NRoOqySz7oIn/ectHivcyBpH+zPVdEEouJ3dvcisa10=
 github.com/petretiandrea/outbox-go/pkg/outbox v1.10.17/go.mod h1:TG/+sH+dFzHk8Eb9MxbWRo3bmhHOle/mT+v+Yh13Omk=
+github.com/petretiandrea/outbox-go/pkg/outbox v1.10.18 h1:Fvpsl+AqHF3KV1EgHsJpU0yFfcOMujWpg2btRCf5jfQ=
+github.com/petretiandrea/outbox-go/pkg/outbox v1.10.18/go.mod h1:TG/+sH+dFzHk8Eb9MxbWRo3bmhHOle/mT+v+Yh13Omk=
 github.com/pkg/errors v0.9.1 h1:FEBLx1zS214owpjy7qsBeixbURkuhQAwrK5UwLGTwt4=
 github.com/pkg/errors v0.9.1/go.mod h1:bwawxfHBFNV+L2hUp1rHADufV3IMtnDRdf1r5NINEl0=
 github.com/planetscale/vtprotobuf v0.6.1-0.20240319094008-0393e58bdf10 h1:GFCKgmp0tecUJ0sJuv4pzYCqS9+RGSn52M3FUwPs+uo=
