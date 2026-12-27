@@ -28,7 +28,7 @@ func findQuery(params domain.QueryParams) (string, []any) {
 	query := strings.Builder{}
 	query.WriteString(`
 SELECT id, from_phone, to_phone, content, is_sent,
-       last_attempt_type, last_attempt_phone_id, last_attempt_count, last_attempt_failure_reason,
+       last_attempt_type, last_attempt_phone_id, last_attempt_count, last_attempt_failure_reason, last_attempt_retryable,
        owner_id, idempotency_key, created_at, updated_at, metadata, webhook_url
 FROM sms_messages`)
 
@@ -41,6 +41,12 @@ FROM sms_messages`)
 	if params.IsSent != nil {
 		args = append(args, *params.IsSent)
 		filters = append(filters, fmt.Sprintf("is_sent = $%d", len(args)))
+		if !*params.IsSent {
+			// "Not sent" is what the phone polls to learn what it still has to send, so a message
+			// whose last failure is final is left out: it is not pending, and it would only bury
+			// the messages that are.
+			filters = append(filters, "last_attempt_retryable IS DISTINCT FROM FALSE")
+		}
 	}
 	if len(filters) > 0 {
 		query.WriteString(" WHERE ")
@@ -84,12 +90,12 @@ func (r MessageRepository) Save(ctx context.Context, message *domain.Sms) (*doma
 	_, err = r.db.Exec(ctx, `
 INSERT INTO sms_messages (
     id, from_phone, to_phone, content, is_sent,
-    last_attempt_type, last_attempt_phone_id, last_attempt_count, last_attempt_failure_reason,
+    last_attempt_type, last_attempt_phone_id, last_attempt_count, last_attempt_failure_reason, last_attempt_retryable,
     owner_id, idempotency_key, created_at, updated_at, metadata, webhook_url
 ) VALUES (
     $1, $2, $3, $4, $5,
-    $6, $7, $8, $9,
-    $10, $11, $12, $13, $14, $15
+    $6, $7, $8, $9, $10,
+    $11, $12, $13, $14, $15, $16
 )
 ON CONFLICT (id) DO UPDATE SET
     from_phone = EXCLUDED.from_phone,
@@ -100,6 +106,7 @@ ON CONFLICT (id) DO UPDATE SET
     last_attempt_phone_id = EXCLUDED.last_attempt_phone_id,
     last_attempt_count = EXCLUDED.last_attempt_count,
     last_attempt_failure_reason = EXCLUDED.last_attempt_failure_reason,
+    last_attempt_retryable = EXCLUDED.last_attempt_retryable,
     owner_id = EXCLUDED.owner_id,
     idempotency_key = EXCLUDED.idempotency_key,
     updated_at = EXCLUDED.updated_at,
@@ -114,6 +121,7 @@ ON CONFLICT (id) DO UPDATE SET
 		entity.lastAttemptPhoneID,
 		entity.lastAttemptCount,
 		entity.lastAttemptFailureReason,
+		entity.lastAttemptRetryable,
 		entity.owner,
 		entity.idempotencyKey,
 		entity.createdAt,
@@ -132,7 +140,7 @@ ON CONFLICT (id) DO UPDATE SET
 func (r MessageRepository) FindById(ctx context.Context, id domain.SmsId) *domain.Sms {
 	message, err := scanMessage(r.db.QueryRow(ctx, `
 SELECT id, from_phone, to_phone, content, is_sent,
-       last_attempt_type, last_attempt_phone_id, last_attempt_count, last_attempt_failure_reason,
+       last_attempt_type, last_attempt_phone_id, last_attempt_count, last_attempt_failure_reason, last_attempt_retryable,
        owner_id, idempotency_key, created_at, updated_at, metadata, webhook_url
 FROM sms_messages
 WHERE id = $1`, string(id)))
@@ -145,7 +153,7 @@ WHERE id = $1`, string(id)))
 func (r MessageRepository) FindExisting(ctx context.Context, idempotencyKey string) *domain.Sms {
 	message, err := scanMessage(r.db.QueryRow(ctx, `
 SELECT id, from_phone, to_phone, content, is_sent,
-       last_attempt_type, last_attempt_phone_id, last_attempt_count, last_attempt_failure_reason,
+       last_attempt_type, last_attempt_phone_id, last_attempt_count, last_attempt_failure_reason, last_attempt_retryable,
        owner_id, idempotency_key, created_at, updated_at, metadata, webhook_url
 FROM sms_messages
 WHERE idempotency_key = $1`, idempotencyKey))
@@ -167,6 +175,7 @@ func scanMessage(row pgx.Row) (*domain.Sms, error) {
 		&entity.lastAttemptPhoneID,
 		&entity.lastAttemptCount,
 		&entity.lastAttemptFailureReason,
+		&entity.lastAttemptRetryable,
 		&entity.owner,
 		&entity.idempotencyKey,
 		&entity.createdAt,

@@ -13,6 +13,9 @@ type FailedAttempt struct {
 	AttemptCount int32
 	PhoneId      PhoneId
 	Reason       string
+	// Retryable tells whether the message can still be sent after this failure. A message that
+	// cannot is no longer pending, so it is not offered to the phone again.
+	Retryable bool
 }
 
 func (s SuccessAttempt) AttemptNumber() int32 {

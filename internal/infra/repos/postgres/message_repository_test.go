@@ -9,7 +9,8 @@ import (
 )
 
 func TestFindQueryIsAlwaysOrderedNewestFirst(t *testing.T) {
-	sent := false
+	notSent := false
+	sent := true
 
 	tests := []struct {
 		name       string
@@ -19,11 +20,17 @@ func TestFindQueryIsAlwaysOrderedNewestFirst(t *testing.T) {
 	}{
 		{name: "no filters", params: domain.QueryParams{}, wantArgs: nil},
 		{name: "from only", params: domain.QueryParams{From: "+39000"}, wantFilter: " WHERE from_phone = $1", wantArgs: []any{"+39000"}},
-		{name: "is_sent only", params: domain.QueryParams{IsSent: &sent}, wantFilter: " WHERE is_sent = $1", wantArgs: []any{false}},
+		{
+			name:       "not sent leaves out the messages whose last failure is final",
+			params:     domain.QueryParams{IsSent: &notSent},
+			wantFilter: " WHERE is_sent = $1 AND last_attempt_retryable IS DISTINCT FROM FALSE",
+			wantArgs:   []any{false},
+		},
+		{name: "sent keeps every message", params: domain.QueryParams{IsSent: &sent}, wantFilter: " WHERE is_sent = $1", wantArgs: []any{true}},
 		{
 			name:       "both filters, as the phone polls",
-			params:     domain.QueryParams{From: "+39000", IsSent: &sent},
-			wantFilter: " WHERE from_phone = $1 AND is_sent = $2",
+			params:     domain.QueryParams{From: "+39000", IsSent: &notSent},
+			wantFilter: " WHERE from_phone = $1 AND is_sent = $2 AND last_attempt_retryable IS DISTINCT FROM FALSE",
 			wantArgs:   []any{"+39000", false},
 		},
 	}
