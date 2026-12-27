@@ -100,7 +100,8 @@ func lastAttemptToDto(attempt domain.Attempt) *SmsEntityResponse_LastAttempt {
 		return &attemptResponse
 	} else if failure, ok := attempt.(domain.FailedAttempt); ok {
 		attemptResponse.FromFailedAttempt(FailedAttempt{
-			Reason: &failure.Reason,
+			Reason:    &failure.Reason,
+			Retryable: &failure.Retryable,
 		})
 		return &attemptResponse
 	}

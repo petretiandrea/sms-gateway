@@ -49,6 +49,7 @@ func reportRequestToAttemptDomain(request ReportMessageStatusRequestObject) doma
 			return domain.FailedAttempt{
 				AttemptCount: int32(request.Body.Attempt),
 				Reason:       *attempt.Reason,
+				Retryable:    attempt.Retryable == nil || *attempt.Retryable,
 				PhoneId:      domain.PhoneId(request.Body.PhoneId.String()),
 			}
 		default:

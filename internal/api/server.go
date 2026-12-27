@@ -64,7 +64,10 @@ type EventNotificationType string
 type FailedAttempt struct {
 	// Reason Reason of failure attempt
 	Reason *string `json:"reason,omitempty"`
-	Type   string  `json:"type"`
+
+	// Retryable Whether the message can still be sent after this failure. A message that is not retryable is never returned when polling for unsent messages. Omitting it means true.
+	Retryable *bool  `json:"retryable,omitempty"`
+	Type      string `json:"type"`
 }
 
 // PhoneEntityResponse defines model for PhoneEntityResponse.

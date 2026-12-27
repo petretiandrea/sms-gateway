@@ -185,6 +185,9 @@ paths:
           schema:
             type: boolean
             default: false
+            description: >-
+              With false, only messages that can still be sent are returned: the ones never
+              attempted and the ones whose last failure is retryable.
       responses:
         "200":
           description: "Found messges"
@@ -320,6 +323,12 @@ components:
         reason:
           type: string
           description: "Reason of failure attempt"
+        retryable:
+          type: boolean
+          default: true
+          description: >-
+            Whether the message can still be sent after this failure. A message that is not
+            retryable is never returned when polling for unsent messages. Omitting it means true.
       required:
         - type
     SuccessfulAttempt:

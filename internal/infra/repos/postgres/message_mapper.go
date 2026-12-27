@@ -16,6 +16,7 @@ type messageEntity struct {
 	lastAttemptPhoneID       *string
 	lastAttemptCount         *int32
 	lastAttemptFailureReason *string
+	lastAttemptRetryable     *bool
 	owner                    string
 	idempotencyKey           string
 	createdAt                time.Time
@@ -102,6 +103,7 @@ func applyAttemptToEntity(entity *messageEntity, attempt domain.Attempt) {
 		entity.lastAttemptType = &attemptType
 		entity.lastAttemptCount = &attempt.AttemptCount
 		entity.lastAttemptFailureReason = &attempt.Reason
+		entity.lastAttemptRetryable = &attempt.Retryable
 		if attempt.PhoneId != "" {
 			phoneID := string(attempt.PhoneId)
 			entity.lastAttemptPhoneID = &phoneID
@@ -130,10 +132,13 @@ func entityToAttempt(entity messageEntity) domain.Attempt {
 		if entity.lastAttemptFailureReason != nil {
 			reason = *entity.lastAttemptFailureReason
 		}
+		// A failure stored before the phone reported it is retryable, as it was until then.
+		retryable := entity.lastAttemptRetryable == nil || *entity.lastAttemptRetryable
 		return domain.FailedAttempt{
 			AttemptCount: *entity.lastAttemptCount,
 			PhoneId:      phoneID,
 			Reason:       reason,
+			Retryable:    retryable,
 		}
 	default:
 		return nil
