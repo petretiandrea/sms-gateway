@@ -43,7 +43,7 @@ api:
   replicaCount: 1
   image:
     repository: petretiandrea/sms-gateway-service-v2
-    tag: "3.6.34"
+    tag: "3.6.35"
     pullPolicy: IfNotPresent
   env: {}
   secrets: {}
@@ -81,7 +81,7 @@ outbox:
   replicaCount: 1
   image:
     repository: petretiandrea/outbox-forwarder
-    tag: "1.10.22"
+    tag: "1.10.23"
     pullPolicy: IfNotPresent
   env: {}
   secrets: {}
