@@ -282,6 +282,8 @@ github.com/petretiandrea/outbox-go/pkg/outbox v1.10.21 h1:ofDbT4NL9b7vF0Rds31hci
 github.com/petretiandrea/outbox-go/pkg/outbox v1.10.21/go.mod h1:WYF8zwdFUUf6Ub1mR98ptLClN0nk+oAuD5irWArwqoQ=
 github.com/petretiandrea/outbox-go/pkg/outbox v1.10.22 h1:mP1ArVFOmsneweZHzK3BrbQLEgYkKU8KMY92Nu+4Ez4=
 github.com/petretiandrea/outbox-go/pkg/outbox v1.10.22/go.mod h1:WYF8zwdFUUf6Ub1mR98ptLClN0nk+oAuD5irWArwqoQ=
+github.com/petretiandrea/outbox-go/pkg/outbox v1.10.23 h1:b+IiEh9DbtWpf715ESD7NYnnIdFADmyoLNgsV0jMyMI=
+github.com/petretiandrea/outbox-go/pkg/outbox v1.10.23/go.mod h1:WYF8zwdFUUf6Ub1mR98ptLClN0nk+oAuD5irWArwqoQ=
 github.com/pkg/errors v0.9.1 h1:FEBLx1zS214owpjy7qsBeixbURkuhQAwrK5UwLGTwt4=
 github.com/pkg/errors v0.9.1/go.mod h1:bwawxfHBFNV+L2hUp1rHADufV3IMtnDRdf1r5NINEl0=
 github.com/planetscale/vtprotobuf v0.6.1-0.20240319094008-0393e58bdf10 h1:GFCKgmp0tecUJ0sJuv4pzYCqS9+RGSn52M3FUwPs+uo=
