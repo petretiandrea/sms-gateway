@@ -43,7 +43,7 @@ api:
   replicaCount: 1
   image:
     repository: petretiandrea/sms-gateway-service-v2
-    tag: "3.6.36"
+    tag: "3.6.37"
     pullPolicy: IfNotPresent
   env: {}
   secrets: {}
